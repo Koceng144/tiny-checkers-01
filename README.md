@@ -9,11 +9,13 @@ A checkers engine (8x8 English draughts, OpenSpiel rules) in a single
 
 How it plays: 32-square bitboards; negamax with principal-variation
 search, a transposition table, killer and history move ordering, capture
-quiescence, and iterative deepening on a fixed node budget
-(20,000 nodes per move — no wall clock, no randomness, so a live game
-and its replay choose identical moves). Evaluation: material
-(man 100, king 225) plus piece-square tables, with a material-lead
-amplifier that grows as pieces come off the board.
+quiescence, and iterative deepening on a fixed node budget per move —
+10,000 nodes in the opening, 18,000 in the middlegame, 30,000 in the
+endgame (no wall clock, no randomness, so a live game and its replay
+choose identical moves). The search knows the 40-ply no-capture draw
+rule, so it does not shuffle into a draw while ahead. Evaluation:
+material (man 100, king 225) plus piece-square tables, with a
+material-lead amplifier that grows as pieces come off the board.
 
 `main.py` is the packed entrypoint (written by `makefun compress` from
 the readable source `src.py`, which is not committed but is uploaded
